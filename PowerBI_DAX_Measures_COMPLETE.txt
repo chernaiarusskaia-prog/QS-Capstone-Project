@@ -1,0 +1,196 @@
+======================================================================
+POWER BI DAX MEASURES - COMPLETE SET
+======================================================================
+
+Instructions:
+1. Open Power BI Desktop
+2. Import your dataset: Kaggle_ICU_PowerBI_Ready_COMPLETE.csv
+3. Go to: Modeling > New Measure
+4. Copy and paste each measure below
+
+======================================================================
+
+
+-- Total Patients
+Total Patients = COUNTROWS(ICU_Data)
+
+-- ICU Admissions
+ICU Admissions = COUNTROWS(FILTER(ICU_Data, ICU_Data[ICU_BINARY] = 1))
+
+-- ICU Rate
+ICU Rate = 
+DIVIDE(
+    [ICU Admissions],
+    [Total Patients],
+    0
+) * 100
+
+-- Average Risk Score
+Avg Risk Score = AVERAGE(ICU_Data[RISK_SCORE])
+
+-- High-Risk Patients
+High-Risk Patients = 
+COUNTROWS(
+    FILTER(
+        ICU_Data,
+        ICU_Data[RISK_CATEGORY] IN {"High", "Critical"}
+    )
+)
+
+----------------------------------------------------------------------
+
+-- AGE_ABOVE65 Metrics
+% AGE_ABOVE65 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[AGE_ABOVE65_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_AGE_ABOVE65 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[AGE_ABOVE65_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- GENDER Metrics
+% GENDER = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[GENDER_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_GENDER = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[GENDER_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 1 Metrics
+% DISEASE_GROUPING_1 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 1_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_1 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 1_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 2 Metrics
+% DISEASE_GROUPING_2 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 2_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_2 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 2_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 3 Metrics
+% DISEASE_GROUPING_3 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 3_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_3 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 3_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 4 Metrics
+% DISEASE_GROUPING_4 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 4_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_4 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 4_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 5 Metrics
+% DISEASE_GROUPING_5 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 5_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_5 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 5_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- DISEASE GROUPING 6 Metrics
+% DISEASE_GROUPING_6 = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 6_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_DISEASE_GROUPING_6 = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[DISEASE GROUPING 6_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- HTN Metrics
+% HTN = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[HTN_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_HTN = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[HTN_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- IMMUNOCOMPROMISED Metrics
+% IMMUNOCOMPROMISED = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[IMMUNOCOMPROMISED_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_IMMUNOCOMPROMISED = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[IMMUNOCOMPROMISED_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- OTHER Metrics
+% OTHER = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[OTHER_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_OTHER = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[OTHER_BINARY] = 1))
+
+----------------------------------------------------------------------
+
+-- ICU Metrics
+% ICU = 
+DIVIDE(
+    COUNTROWS(FILTER(ICU_Data, ICU_Data[ICU_BINARY] = 1)),
+    COUNTROWS(ICU_Data),
+    0
+) * 100
+
+Count_ICU = 
+COUNTROWS(FILTER(ICU_Data, ICU_Data[ICU_BINARY] = 1))
+
+----------------------------------------------------------------------
